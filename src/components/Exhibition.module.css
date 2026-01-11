@@ -1,0 +1,178 @@
+.section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 0;
+    overflow: hidden;
+    font-family: var(--font-primary);
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 40px;
+    padding: 0 40px;
+}
+
+.headerText {
+    color: #000;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.imageRow {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 50px;
+    padding: 0 40px;
+    gap: 10px;
+}
+
+/* Image Widths from original CSS */
+.row1Img1 {
+    width: 18%;
+    aspect-ratio: 4/5;
+}
+
+.row1Img2 {
+    width: 14%;
+    aspect-ratio: 4/5;
+}
+
+.row1Img3 {
+    width: 20%;
+    aspect-ratio: auto;
+}
+
+.row1Img4 {
+    width: 14%;
+    aspect-ratio: 4/5;
+}
+
+.row1Img5 {
+    width: 18%;
+    aspect-ratio: 4/5;
+}
+
+.row2Img1 {
+    width: 28%;
+    aspect-ratio: 4/3;
+}
+
+.row2Img2 {
+    width: 36%;
+    aspect-ratio: 3/2;
+}
+
+.row2Img3 {
+    width: 28%;
+    aspect-ratio: 4/3;
+}
+
+.imageContainer {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.imageContainer:hover .image {
+    transform: scale(1.05);
+}
+
+.links {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 45px;
+    padding: 0 22px;
+}
+
+.linkItem {
+    margin: 0 40px;
+}
+
+.link {
+    color: #000;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    font-size: 11px;
+    line-height: 13px;
+    border-bottom: 1px solid #000;
+    padding-bottom: 2px;
+    transition: opacity 0.3s;
+}
+
+.link:hover {
+    opacity: 0.6;
+}
+
+.mobileHeader {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .imageRow {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        /* Increased gap for mobile breathing room */
+        padding: 0 20px;
+    }
+
+    /* Make images full width on mobile for impact */
+    .row1Img1,
+    .row1Img2,
+    .row1Img3,
+    .row1Img4,
+    .row1Img5,
+    .row2Img1,
+    .row2Img2,
+    .row2Img3 {
+        width: 100%;
+        aspect-ratio: 1;
+        /* Square format for consistency */
+        max-width: 500px;
+        /* Prevent over-stretching on tablets */
+    }
+
+    .links {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .linkItem {
+        margin: 0;
+    }
+
+    .link {
+        font-size: 14px;
+        /* Larger tap targets */
+        padding-bottom: 4px;
+    }
+}

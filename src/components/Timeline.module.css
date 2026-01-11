@@ -1,0 +1,101 @@
+.timeline {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+/* We target the ScrollReveal wrapper now, or the item itself inside it. 
+   Since ScrollReveal returns a div, we need to make sure IT takes the space.
+*/
+.item {
+    flex: 1;
+    min-width: 300px;
+    /* height: 400px;  let content define height or keep fixed */
+    height: 400px;
+    position: relative;
+    transition: flex-grow 0.4s ease;
+    width: 100%;
+    /* For mobile fallback */
+}
+
+/* Styles for the content inside ScrollReveal */
+.inner {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.item:hover {
+    flex-grow: 1.5;
+}
+
+.red {
+    background: var(--color-red);
+    color: white;
+}
+
+.black {
+    background: #111;
+    color: white;
+}
+
+.white {
+    background: #f0f0f0;
+    color: #111;
+}
+
+.year {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -2px;
+}
+
+.label {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    font-weight: 600;
+}
+
+.icon {
+    background: white;
+    color: var(--color-red);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.black .icon {
+    color: black;
+}
+
+@media (max-width: 768px) {
+    .timeline {
+        flex-direction: column;
+    }
+
+    .item {
+        width: 100%;
+        min-height: 300px;
+        flex: none;
+        /* Disable flex scaling on mobile */
+    }
+
+    .item:hover {
+        flex-grow: 0;
+    }
+}

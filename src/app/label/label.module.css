@@ -1,0 +1,130 @@
+/* Label Page CSS */
+.container {
+    padding-top: 100px;
+    background: white;
+    /* Changed from #f5f5f5 */
+    min-height: 100vh;
+}
+
+.heading {
+    text-align: center;
+    padding: 100px 20px 80px;
+}
+
+.title {
+    font-size: 5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #888;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.cardGrid {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+    padding: 0 40px 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Minimalist Card Design: No box-shadows by default, using borders */
+.card {
+    background: white;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    border-top: 1px solid #111;
+    transition: background 0.4s;
+}
+
+.card:not(:last-child) {
+    border-right: 1px solid #eee;
+    /* subtle separation */
+}
+
+.card:hover {
+    background: #fcfcfc;
+}
+
+.planName {
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.price {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: black;
+    margin-bottom: 40px;
+    line-height: 1;
+}
+
+.features {
+    list-style: none;
+    margin-bottom: 60px;
+    flex-grow: 1;
+}
+
+.features li {
+    margin-bottom: 16px;
+    position: relative;
+    color: #666;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.bookBtn {
+    background: transparent;
+    color: black;
+    padding: 12px 0;
+    text-align: left;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-bottom: 2px solid #ccc;
+    transition: all 0.3s;
+    width: fit-content;
+    font-size: 0.9rem;
+}
+
+.bookBtn:hover {
+    border-bottom-color: black;
+    padding-left: 10px;
+}
+
+@media (max-width: 1024px) {
+    .cardGrid {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .card {
+        border-top: 1px solid #111;
+        border-right: none;
+        padding: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 3.5rem;
+    }
+
+    .cardGrid {
+        padding: 0 20px 60px;
+    }
+}

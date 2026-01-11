@@ -1,0 +1,234 @@
+/* About Page CSS */
+.container {
+    padding-top: 120px;
+    background: #f9f9f9;
+    min-height: 100vh;
+}
+
+.introSection {
+    padding: 0 40px 100px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+.introTitle {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    letter-spacing: -2px;
+}
+
+.introText p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 25px;
+}
+
+.introImageWrapper {
+    position: relative;
+    height: 700px;
+    overflow: hidden;
+}
+
+.introImage {
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.5s;
+}
+
+.introImageWrapper:hover .introImage {
+    filter: grayscale(0%);
+}
+
+.teamSection {
+    background: #111;
+    /* Slightly softer black */
+    color: white;
+    padding: 140px 40px;
+    position: relative;
+}
+
+.sectionHeader {
+    font-size: 4rem;
+    /* Larger header */
+    font-weight: 800;
+    margin-bottom: 80px;
+    text-align: left;
+    text-transform: uppercase;
+    border-bottom: 1px solid #333;
+    padding-bottom: 40px;
+    letter-spacing: -1px;
+}
+
+.teamGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* Enforce 3 columns on desktop */
+    gap: 20px;
+    /* Minimal gap for slick look */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.teamMember {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    group: member;
+    /* For hover effects */
+}
+
+.memberImageWrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #222;
+}
+
+.memberImage {
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1), filter 0.4s;
+    filter: grayscale(100%);
+    /* Default grayscale */
+}
+
+/* Hover Effect: Color + Scale */
+.teamMember:hover .memberImage {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+.textWrapper {
+    margin-top: 10px;
+}
+
+.memberName {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1;
+    color: white;
+    transition: color 0.3s;
+}
+
+.teamMember:hover .memberName {
+    color: var(--color-red);
+    /* Highlight name on hover */
+}
+
+.memberRole {
+    font-size: 0.9rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    display: block;
+}
+
+.statsSection {
+    padding: 100px 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    border-top: 1px solid #ddd;
+    background: white;
+}
+
+.statBlock {
+    border-left: 2px solid black;
+    padding-left: 20px;
+}
+
+.statNumber {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.statLabel {
+    font-size: 0.9rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 1024px) {
+    .introSection {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .introImageWrapper {
+        height: 500px;
+    }
+
+    .statsSection {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .teamGrid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 columns tablet */
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .introTitle {
+        font-size: 3.5rem;
+    }
+
+    .statsSection {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .teamSection {
+        padding: 80px 20px;
+    }
+
+    .sectionHeader {
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+    }
+
+    .teamGrid {
+        display: flex;
+        /* Switch to Flex for horizontal scroll or snap */
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 20px;
+        padding-bottom: 20px;
+        /* Space for scrollbar */
+        scrollbar-width: none;
+    }
+
+    .teamGrid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .teamMember {
+        min-width: 280px;
+        /* Card width on mobile */
+        scroll-snap-align: center;
+        flex-shrink: 0;
+    }
+
+    .memberImageWrapper {
+        aspect-ratio: 4/5;
+    }
+
+    .memberImage {
+        filter: grayscale(0%);
+        /* Always color on mobile */
+    }
+}

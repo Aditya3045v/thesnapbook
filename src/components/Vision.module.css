@@ -1,0 +1,172 @@
+/* Vision.module.css */
+.vision {
+    padding: 160px 40px;
+    background: #0F1010;
+    color: white;
+}
+
+.header {
+    max-width: 900px;
+    margin-bottom: 100px;
+    position: relative;
+}
+
+.title {
+    font-size: 5rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    color: white;
+    letter-spacing: -2px;
+    line-height: 0.9;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #aeaeae;
+    line-height: 1.5;
+    max-width: 650px;
+    font-weight: 300;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #333;
+    /* Dark Line Color */
+    border: 1px solid #333;
+}
+
+.card {
+    position: relative;
+    aspect-ratio: 0.85;
+    /* Taller editorial format */
+    overflow: hidden;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    group: card;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.5s;
+    opacity: 0.7;
+    filter: grayscale(100%);
+}
+
+.card:hover .image {
+    transform: scale(1.05);
+    opacity: 0.4;
+    filter: grayscale(0%);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px;
+    z-index: 10;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: transform 0.5s ease;
+}
+
+.card:hover .overlay {
+    transform: translateY(0);
+}
+
+.cardTitle {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+.cardDesc {
+    font-size: 1rem;
+    color: #ccc;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease 0.1s;
+    max-width: 90%;
+}
+
+.card:hover .cardDesc {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Number indicator */
+.cardIndex {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px 10px;
+    border-radius: 20px;
+    z-index: 10;
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .title {
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .vision {
+        padding: 80px 20px;
+    }
+
+    .title {
+        font-size: 3rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        /* Switch to spaced cards on mobile */
+        background: transparent;
+        border: none;
+    }
+
+    .card {
+        aspect-ratio: 1;
+        /* Square on mobile */
+        border-radius: 0;
+        /* Keep sharp logic or maybe slightly rounded? sticking to sharp for brand */
+        border: 1px solid #333;
+    }
+
+    .image {
+        opacity: 0.5;
+        filter: grayscale(0%);
+        /* Always color on mobile */
+    }
+
+    .cardDesc {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .overlay {
+        transform: translateY(0);
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.95), transparent);
+    }
+}

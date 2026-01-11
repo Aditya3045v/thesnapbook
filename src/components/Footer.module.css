@@ -1,0 +1,114 @@
+.footer {
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 1.5vw 30px;
+    background-color: #0F1010;
+    color: #FFF;
+    font-family: var(--font-geist-sans);
+    /* Using project font */
+}
+
+/* Main Links Section */
+.mainLinks {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+}
+
+.mainLinkItem {
+    color: #FFF;
+    font-size: calc(24px + 4vw);
+    /* Responsive big text */
+    line-height: 1.2;
+    transition: opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.mainLinkItem span {
+    display: inline-block;
+}
+
+.mainLinks:hover .mainLinkItem {
+    opacity: 0.3;
+    /* Fade out others on hover */
+}
+
+.mainLinks .mainLinkItem:hover {
+    opacity: 1;
+    /* Keep hovered one bright */
+}
+
+/* Socials Section */
+.socialRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.socialLabel {
+    opacity: 0.5;
+    margin-right: 10px;
+}
+
+.socialLink {
+    color: #FFF;
+    text-decoration: none;
+    padding: 0 5px;
+    transition: opacity 0.3s;
+}
+
+.socialLink:hover {
+    opacity: 0.7;
+}
+
+/* Bottom Info */
+.footerBottom {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+    opacity: 0.4;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footerBottom span {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .mainLinks {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .mainLinkItem {
+        font-size: 3rem;
+    }
+
+    .socialRow {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .socialLabel {
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+}

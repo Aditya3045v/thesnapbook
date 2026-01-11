@@ -1,0 +1,86 @@
+/* Brands.module.css */
+.section {
+    padding: 120px 40px;
+    background-color: #0F1010;
+    /* Dark theme to match hero/footer */
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.textContent {
+    max-width: 500px;
+}
+
+.heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.1;
+    color: white;
+}
+
+.body {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #aeaeae;
+}
+
+.logoGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    align-items: center;
+}
+
+.logoCol {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+.logoItem {
+    width: 100%;
+    position: relative;
+    aspect-ratio: 3/2;
+    filter: brightness(0) invert(1);
+    /* Forces pure white logos */
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.logoItem:hover {
+    opacity: 1;
+}
+
+.logoImg {
+    object-fit: contain;
+}
+
+@media (max-width: 1024px) {
+    .section {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .logoGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .heading {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .logoGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 80px 20px;
+    }
+}

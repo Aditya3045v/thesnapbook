@@ -1,0 +1,194 @@
+/* Navbar.module.css */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    transition: all 0.3s ease;
+    /* Default color for safe fallback */
+    color: #333;
+}
+
+/* Base state for Dark Mode (HomePage with Hero) */
+.darkNav {
+    color: white;
+    /* Force white text by default */
+}
+
+/* When not Scrolled, links in DarkNav should be white */
+.darkNav .links a {
+    color: white;
+}
+
+/* Scrolled state: White background, Black text always */
+.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 15px 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    color: black;
+    /* Override darkNav white color */
+}
+
+/* When scrolled, links become black */
+.scrolled .links a {
+    color: black;
+}
+
+.logo {
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    position: relative;
+    z-index: 200;
+    color: inherit;
+    /* Follow parent color */
+}
+
+.circle {
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-red);
+    border-radius: 50%;
+}
+
+.desktopMenu {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.links {
+    display: flex;
+    gap: 40px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.links a {
+    position: relative;
+    transition: color 0.3s;
+    /* default black if not .darkNav */
+    color: black;
+}
+
+.links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-red);
+    transition: width 0.3s ease;
+}
+
+.links a:hover::after {
+    width: 100%;
+}
+
+.cta {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 24px;
+    background: white;
+    /* White button on dark bg */
+    color: black;
+    border-radius: 30px;
+    transition: transform 0.2s, background 0.3s, color 0.3s;
+}
+
+/* CTA when sticky/light mode */
+.scrolled .cta {
+    background: black;
+    color: white;
+}
+
+/* CTA Hover */
+.cta:hover {
+    transform: translateY(-2px);
+}
+
+.scrolled .cta:hover {
+    background: #333;
+}
+
+/* Mobile Menu Button */
+.menuButton {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 200;
+    background: none;
+    border: none;
+    padding: 10px;
+}
+
+.bar {
+    width: 24px;
+    height: 2px;
+    background-color: currentColor;
+    /* Follows parent color */
+    transition: 0.3s;
+}
+
+/* Mobile Menu Overlay */
+.mobileMenu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.mobileMenu.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.mobileMenu a {
+    font-size: 2rem;
+    font-weight: 700;
+    color: black;
+}
+
+@media (max-width: 900px) {
+    .desktopMenu {
+        display: none;
+    }
+
+    .menuButton {
+        display: flex;
+    }
+
+    .nav.scrolled {
+        padding: 15px 20px;
+    }
+
+    .nav {
+        padding: 20px;
+    }
+}

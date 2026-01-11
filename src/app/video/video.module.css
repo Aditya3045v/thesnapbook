@@ -1,0 +1,112 @@
+/* Video Page CSS */
+.main {
+    background: #111;
+    min-height: 100vh;
+}
+
+.container {
+    padding-top: 140px;
+    padding-bottom: 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.title {
+    font-size: 5rem;
+    font-weight: 800;
+    color: white;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    text-align: center;
+    letter-spacing: -2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.videoItem {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #000;
+    overflow: hidden;
+    cursor: pointer;
+    group: video;
+}
+
+.thumbnail {
+    object-fit: cover;
+    opacity: 0.7;
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.videoItem:hover .thumbnail {
+    opacity: 0.4;
+    transform: scale(1.05);
+}
+
+.playIcon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.playIcon::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 15px 0 15px 25px;
+    border-color: transparent transparent transparent white;
+    margin-left: 5px;
+}
+
+.videoItem:hover .playIcon {
+    transform: translate(-50%, -50%) scale(1);
+    background: var(--color-red);
+    border-color: var(--color-red);
+}
+
+.info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.4s;
+}
+
+.videoItem:hover .info {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.videoTitle {
+    color: white;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

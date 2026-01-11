@@ -1,0 +1,105 @@
+/* Contact Page CSS */
+.container {
+    padding-top: 100px;
+    min-height: 100vh;
+    display: flex;
+    background: white;
+}
+
+.leftCol,
+.rightCol {
+    flex: 1;
+    padding: 60px 40px;
+}
+
+.leftCol {
+    border-right: 1px solid #eee;
+}
+
+.title {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.infoBlock {
+    margin-bottom: 40px;
+}
+
+.label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 10px;
+    display: block;
+    font-weight: 600;
+}
+
+.value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: block;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input,
+.textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background: #fafafa;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s;
+}
+
+.input:focus,
+.textarea:focus {
+    outline: none;
+    border-color: black;
+    background: white;
+}
+
+.submitBtn {
+    background: var(--color-red);
+    color: white;
+    padding: 18px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+    transition: background 0.3s;
+}
+
+.submitBtn:hover {
+    background: #cc0000;
+}
+
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .leftCol {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .title {
+        font-size: 3rem;
+    }
+}
